@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+body{margin:0;background:#000;color:#00ff00;font-family:monospace;text-align:center;padding:20px}
+h1{font-size:28px;color:red}
+#bar{width:90%;height:25px;background:#222;margin:20px auto;border-radius:20px;overflow:hidden}
+#fill{height:100%;width:0%;background:red;transition:0.3s}
+button{background:#00ff00;border:none;padding:15px 30px;font-size:20px;font-weight:900;border-radius:10px}
+#joke{display:none}
+</style>
+</head>
+<body>
+<div id="hack">
+<h1>⚠️ WARNING! ⚠️</h1>
+<h2>WiFi شما هک شد!</h2>
+<p id="text">در حال دزدیدن عکس های شما...</p>
+<div id="bar"><div id="fill"></div></div>
+<p id="percent">0%</p>
+</div>
+
+<div id="joke">
+<h1 style="color:#facc15;font-size:40px">😂 شوخی بود!</h1>
+<h2 style="color:white">گول خوردی! 🤣</h2>
+<p style="color:white;font-size:20px">توسط Ds Stanikzai هک شدی!<br>بفرست برای دوستت تا او هم گول بخوره!</p>
+<button onclick="share()">📲 بفرست به دوستت</button>
+</div>
+
+<script>
+let p=0;
+let t=setInterval(()=>{
+  p+=Math.floor(Math.random()*12);
+  if(p>=100){p=100; clearInterval(t); setTimeout(showJoke,500)}
+  document.getElementById("fill").style.width=p+"%";
+  document.getElementById("percent").innerText=p+"%";
+  let msgs=["در حال دزدیدن عکس های شما...","در حال خواندن چت های شما...","در حال پیدا کردن پاسورد شما...","در حال ارسال برای Ds Stanikzai..."];
+  document.getElementById("text").innerText=msgs[Math.floor(Math.random()*msgs.length)];
+},600);
+function showJoke(){
+  document.getElementById("hack").style.display="none";
+  document.getElementById("joke").style.display="block";
+}
+function share(){
+  let link=location.href;
+  window.open("https://wa.me/?text="+encodeURIComponent("😂 ببین وای فای ات هک شده! باز کو: "+link));
+}
+</script>
+</body>
+</html>
